@@ -1,0 +1,188 @@
+{
+  "model_type": "XGBRegressor",
+  "target_column": "Sales",
+  "feature_columns": [
+    "Store",
+    "DayOfWeek",
+    "Open",
+    "Promo",
+    "SchoolHoliday",
+    "CompetitionDistance",
+    "CompetitionOpenSinceMonth",
+    "CompetitionOpenSinceYear",
+    "Promo2",
+    "Promo2SinceWeek",
+    "Promo2SinceYear",
+    "year",
+    "month",
+    "day",
+    "day_of_week",
+    "week_of_year",
+    "quarter",
+    "day_of_year",
+    "is_weekend",
+    "is_month_start",
+    "is_month_end",
+    "StoreType_encoded",
+    "Assortment_encoded",
+    "StateHoliday_encoded",
+    "PromoInterval_encoded",
+    "sales_lag_1",
+    "sales_lag_7",
+    "sales_lag_14",
+    "sales_lag_28",
+    "sales_rolling_mean_7",
+    "sales_rolling_mean_14",
+    "sales_rolling_mean_28",
+    "sales_rolling_std_7",
+    "sales_rolling_std_28"
+  ],
+  "n_features": 34,
+  "training_rows": 777397,
+  "validation_rows": 41396,
+  "training_date_range": [
+    "2013-01-29",
+    "2015-06-18"
+  ],
+  "validation_date_range": [
+    "2015-06-19",
+    "2015-07-31"
+  ],
+  "baseline_metrics": {
+    "mae": 2178.0045,
+    "rmse": 2809.0742,
+    "rmsle": 0.4018,
+    "wape": 0.3114
+  },
+  "xgboost_metrics": {
+    "mae": 559.3099,
+    "rmse": 813.7526,
+    "rmsle": 0.1096,
+    "wape": 0.08
+  },
+  "improvement_absolute": {
+    "mae": 1618.6946,
+    "rmse": 1995.3216,
+    "rmsle": 0.2922,
+    "wape": 0.2314
+  },
+  "improvement_pct": {
+    "mae": 74.32,
+    "rmse": 71.03,
+    "rmsle": 72.73,
+    "wape": 74.32
+  },
+  "xgboost_better_than_baseline": true,
+  "xgboost_params": {
+    "objective": "reg:squarederror",
+    "n_estimators": 500,
+    "max_depth": 6,
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "random_state": 42,
+    "n_jobs": -1
+  },
+  "n_trees_used": 500,
+  "random_seed": 42,
+  "training_timestamp": "2026-08-13T13:27:49.697488Z",
+  "training_time_seconds": 19.1,
+  "excluded_from_model": {
+    "leakage": [
+      "Customers"
+    ],
+    "raw_categoricals_kept_in_csv": [
+      "StoreType",
+      "Assortment",
+      "StateHoliday",
+      "PromoInterval"
+    ],
+    "date_index": [
+      "Date"
+    ]
+  },
+  "top_10_features_by_importance": [
+    {
+      "feature": "sales_lag_14",
+      "importance": 0.2967463433742523
+    },
+    {
+      "feature": "sales_rolling_mean_28",
+      "importance": 0.20890380442142487
+    },
+    {
+      "feature": "Promo",
+      "importance": 0.12494374066591263
+    },
+    {
+      "feature": "sales_lag_28",
+      "importance": 0.08682919293642044
+    },
+    {
+      "feature": "sales_rolling_mean_7",
+      "importance": 0.04291198402643204
+    },
+    {
+      "feature": "sales_lag_1",
+      "importance": 0.04119008779525757
+    },
+    {
+      "feature": "sales_rolling_mean_14",
+      "importance": 0.03062770701944828
+    },
+    {
+      "feature": "sales_rolling_std_7",
+      "importance": 0.028127143159508705
+    },
+    {
+      "feature": "is_month_end",
+      "importance": 0.019513094797730446
+    },
+    {
+      "feature": "day_of_week",
+      "importance": 0.018840081989765167
+    }
+  ],
+  "top_10_shap_features": [
+    {
+      "feature": "Promo",
+      "importance": 722.71826171875
+    },
+    {
+      "feature": "sales_lag_14",
+      "importance": 660.0988159179688
+    },
+    {
+      "feature": "sales_rolling_mean_28",
+      "importance": 444.92694091796875
+    },
+    {
+      "feature": "sales_lag_1",
+      "importance": 346.23223876953125
+    },
+    {
+      "feature": "sales_lag_28",
+      "importance": 313.3773193359375
+    },
+    {
+      "feature": "day",
+      "importance": 198.0767822265625
+    },
+    {
+      "feature": "sales_lag_7",
+      "importance": 181.70364379882812
+    },
+    {
+      "feature": "sales_rolling_std_7",
+      "importance": 167.85630798339844
+    },
+    {
+      "feature": "sales_rolling_mean_7",
+      "importance": 159.79017639160156
+    },
+    {
+      "feature": "DayOfWeek",
+      "importance": 117.23585510253906
+    }
+  ]
+}
